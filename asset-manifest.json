@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/store-rating-platform/static/css/main.2a80ee52.css",
+    "main.js": "/store-rating-platform/static/js/main.f06ee0d6.js",
+    "index.html": "/store-rating-platform/index.html",
+    "main.2a80ee52.css.map": "/store-rating-platform/static/css/main.2a80ee52.css.map",
+    "main.f06ee0d6.js.map": "/store-rating-platform/static/js/main.f06ee0d6.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.2a80ee52.css",
+    "static/js/main.f06ee0d6.js"
+  ]
+}
