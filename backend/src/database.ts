@@ -1,5 +1,10 @@
 import sqlite3 from 'sqlite3';
 import { promisify } from 'util';
+import dotenv from 'dotenv';
+
+// Ensure environment variables are loaded even if this module is imported
+// before dotenv.config() is called elsewhere.
+dotenv.config();
 
 export interface User {
   id: number;
@@ -39,7 +44,8 @@ class Database {
   private db: sqlite3.Database;
 
   constructor() {
-    this.db = new sqlite3.Database('./store_rating.db');
+    const databasePath = process.env.DATABASE_PATH || './store_rating.db';
+    this.db = new sqlite3.Database(databasePath);
     this.init();
   }
 

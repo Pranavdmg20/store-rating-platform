@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: store-rating-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: cd backend && npm install && npm run build
+    startCommand: node backend/dist/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/store_rating.db
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+
+  - type: web
+    name: store-rating-frontend
+    env: static
+    plan: free
+    region: oregon
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://store-rating-backend.onrender.com/api
+
